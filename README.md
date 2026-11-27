@@ -1,65 +1,58 @@
-# Example Voting App
+# Example Voting App — DevOps Capstone
 
-A simple distributed application running across multiple Docker containers.
+A DevOps capstone project demonstrating containerization, container security improvements, infrastructure as code, Kubernetes orchestration, Helm deployment management, and CI automation using GitHub Actions.
 
-## Getting started
+## Project Overview
 
-Download [Docker Desktop](https://www.docker.com/products/docker-desktop) for Mac or Windows. [Docker Compose](https://docs.docker.com/compose) will be automatically installed. On Linux, make sure you have the latest version of [Compose](https://docs.docker.com/compose/install/).
+The Example Voting App consists of multiple services:
 
-This solution uses Python, Node.js, .NET, with Redis for messaging and Postgres for storage.
+- **Vote:** Frontend where users submit votes.
+- **Result:** Frontend displaying voting results.
+- **Worker:** Processes votes and transfers data between services.
+- **Redis:** Stores incoming votes temporarily.
+- **PostgreSQL:** Stores voting data.
 
-Run in this directory to build and run the app:
-
-```shell
-docker compose up
-```
-
-The `vote` app will be running at [http://localhost:8080](http://localhost:8080), and the `results` will be at [http://localhost:8081](http://localhost:8081).
-
-Alternately, if you want to run it on a [Docker Swarm](https://docs.docker.com/engine/swarm/), first make sure you have a swarm. If you don't, run:
-
-```shell
-docker swarm init
-```
-
-Once you have your swarm, in this directory run:
-
-```shell
-docker stack deploy --compose-file docker-stack.yml vote
-```
-
-## Run the app in Kubernetes
-
-The folder k8s-specifications contains the YAML specifications of the Voting App's services.
-
-Run the following command to create the deployments and services. Note it will create these resources in your current namespace (`default` if you haven't changed it.)
-
-```shell
-kubectl create -f k8s-specifications/
-```
-
-The `vote` web app is then available on port 31000 on each host of the cluster, the `result` web app is available on port 31001.
-
-To remove them, run:
-
-```shell
-kubectl delete -f k8s-specifications/
-```
+The project was enhanced with security improvements, Kubernetes deployment, Helm packaging, and automated CI validation.
 
 ## Architecture
 
-![Architecture diagram](architecture.excalidraw.png)
+![Project Architecture](architecture.excalidraw.png)
 
-* A front-end web app in [Python](/vote) which lets you vote between two options
-* A [Redis](https://hub.docker.com/_/redis/) which collects new votes
-* A [.NET](/worker/) worker which consumes votes and stores them in…
-* A [Postgres](https://hub.docker.com/_/postgres/) database backed by a Docker volume
-* A [Node.js](/result) web app which shows the results of the voting in real time
+### Application Flow
 
-## Notes
+1. Users submit votes through the Vote application.
+2. Votes are stored temporarily in Redis.
+3. The Worker processes votes.
+4. Processed votes are stored in PostgreSQL.
+5. Users view results through the Result application.
 
-The voting application only accepts one vote per client browser. It does not register additional votes if a vote has already been submitted from a client.
+## Technology Stack
 
-This isn't an example of a properly architected perfectly designed distributed app... it's just a simple
-example of the various types of pieces and languages you might see (queues, persistent data, etc), and how to
-deal with them in Docker at a basic level.
+| Technology | Purpose |
+|---|---|
+| Docker | Containerization |
+| Docker Compose | Local multi-container environment |
+| Kubernetes | Container orchestration |
+| Kind | Local Kubernetes cluster |
+| Helm | Kubernetes application packaging and deployment |
+| Terraform | Infrastructure as Code |
+| AWS | Cloud infrastructure exploration |
+| GitHub Actions | CI automation |
+| Trivy | Container vulnerability scanning |
+| Node.js | Result application |
+| Python / Flask | Vote application |
+| .NET | Worker application |
+| Redis | Vote queue |
+| PostgreSQL | Persistent database |
+
+## Running Locally with Docker Compose
+
+Requirements:
+
+- Docker
+- Docker Compose
+
+Start the application:
+
+```bash
+docker compose up --build
