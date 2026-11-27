@@ -28,7 +28,7 @@ jobs:
         run: docker build -t voting-seed:ci ./seed-data
 
       - name: Scan Result image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: voting-result:ci
           format: table
@@ -36,7 +36,7 @@ jobs:
           exit-code: '0'
 
       - name: Scan Vote image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: voting-vote:ci
           format: table
@@ -44,7 +44,7 @@ jobs:
           exit-code: '0'
 
       - name: Scan Worker image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: voting-worker:ci
           format: table
@@ -52,7 +52,7 @@ jobs:
           exit-code: '0'
 
       - name: Scan Seed image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: voting-seed:ci
           format: table
