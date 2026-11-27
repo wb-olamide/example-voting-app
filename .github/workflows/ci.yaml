@@ -7,8 +7,8 @@ on:
     branches: [main]
 
 jobs:
-  build-and-validate:
-    name: Build, Scan and Validate
+  build-scan-deploy:
+    name: Build, Scan, Deploy and Verify
     runs-on: ubuntu-latest
 
     steps:
@@ -33,7 +33,7 @@ jobs:
           image-ref: voting-result:ci
           format: table
           severity: CRITICAL,HIGH
-          exit-code: '0'
+          exit-code: "0"
 
       - name: Scan Vote image
         uses: aquasecurity/trivy-action@v0.36.0
@@ -41,7 +41,7 @@ jobs:
           image-ref: voting-vote:ci
           format: table
           severity: CRITICAL,HIGH
-          exit-code: '0'
+          exit-code: "0"
 
       - name: Scan Worker image
         uses: aquasecurity/trivy-action@v0.36.0
@@ -49,7 +49,7 @@ jobs:
           image-ref: voting-worker:ci
           format: table
           severity: CRITICAL,HIGH
-          exit-code: '0'
+          exit-code: "0"
 
       - name: Scan Seed image
         uses: aquasecurity/trivy-action@v0.36.0
@@ -57,7 +57,10 @@ jobs:
           image-ref: voting-seed:ci
           format: table
           severity: CRITICAL,HIGH
-          exit-code: '0'
+          exit-code: "0"
+
+      - name: Scan repository for secrets
+        uses: gitleaks/gitleaks-action@v2
 
       - name: Setup Helm
         uses: azure/setup-helm@v4
@@ -67,3 +70,38 @@ jobs:
 
       - name: Validate Helm templates
         run: helm template voting-app ./voting-app
+
+      - name: Create Kind cluster
+        uses: helm/kind-action@v1.12.0
+        with:
+          cluster_name: capstone-ci
+
+      - name: Load application images into Kind
+        run: |
+          kind load docker-image voting-result:ci --name capstone-ci
+          kind load docker-image voting-vote:ci --name capstone-ci
+          kind load docker-image voting-worker:ci --name capstone-ci
+
+      - name: Deploy application with Helm
+        run: |
+          helm upgrade --install voting-app ./voting-app \
+            --set result.image=voting-result:ci \
+            --set vote.image=voting-vote:ci \
+            --set worker.image=voting-worker:ci \
+            --set result.imagePullPolicy=IfNotPresent \
+            --set vote.imagePullPolicy=IfNotPresent \
+            --set worker.imagePullPolicy=IfNotPresent \
+            --wait \
+            --timeout 180s
+
+      - name: Verify Kubernetes deployment
+        run: |
+          kubectl get nodes
+          kubectl get pods
+          kubectl get services
+
+          kubectl rollout status deployment/db --timeout=120s
+          kubectl rollout status deployment/redis --timeout=120s
+          kubectl rollout status deployment/vote --timeout=120s
+          kubectl rollout status deployment/result --timeout=120s
+          kubectl rollout status deployment/worker --timeout=120s
