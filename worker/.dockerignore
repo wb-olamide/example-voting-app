@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+.venv
+venv
+bin
+obj
+*.log
+.DS_Store

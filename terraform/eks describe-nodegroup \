@@ -1,0 +1,15 @@
+{
+    "accessEntry": {
+        "clusterName": "voting-app-capstone",
+        "principalArn": "arn:aws:iam::955541681531:role/workers-eks-node-group-e6d6a32bf41c36adc728e2e975",
+        "kubernetesGroups": [
+            "system:nodes"
+        ],
+        "accessEntryArn": "arn:aws:eks:us-east-1:955541681531:access-entry/voting-app-capstone/role/955541681531/workers-eks-node-group-e6d6a32bf41c36adc728e2e975/b0d0cbee-8191-af41-9394-98cc75d37645",
+        "createdAt": "2026-11-01T16:06:46.357000+00:00",
+        "modifiedAt": "2026-11-01T16:06:46.357000+00:00",
+        "tags": {},
+        "username": "system:node:{{EC2PrivateDNSName}}",
+        "type": "EC2_LINUX"
+    }
+}

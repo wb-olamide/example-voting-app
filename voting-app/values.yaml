@@ -1,0 +1,21 @@
+db:
+  replicas: 1
+  image: postgres:15-alpine
+
+redis:
+  replicas: 1
+  image: redis:alpine
+
+vote:
+  replicas: 1
+  image: dockersamples/examplevotingapp_vote
+  nodePort: 31000
+
+result:
+  replicas: 1
+  image: dockersamples/examplevotingapp_result
+  nodePort: 31001
+
+worker:
+  replicas: 1
+  image: dockersamples/examplevotingapp_worker

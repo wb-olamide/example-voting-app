@@ -1,0 +1,171 @@
+[
+    {
+        "ID": "sg-0b0bb8178300b34de",
+        "Ingress": [
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 6443,
+                "ToPort": 6443,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Cluster API to node 6443/tcp webhook",
+                        "UserId": "955541681531",
+                        "GroupId": "sg-06758d0d57292e507"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            },
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 9443,
+                "ToPort": 9443,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Cluster API to node 9443/tcp webhook",
+                        "UserId": "955541681531",
+                        "GroupId": "sg-06758d0d57292e507"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            },
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 1025,
+                "ToPort": 65535,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Node to node ingress on ephemeral ports",
+                        "UserId": "955541681531",
+                        "GroupId": "sg-0b0bb8178300b34de"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            },
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 10251,
+                "ToPort": 10251,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Cluster API to node 10251/tcp webhook",
+                        "UserId": "955541681531",
+                        "GroupId": "sg-06758d0d57292e507"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            },
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 8443,
+                "ToPort": 8443,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Cluster API to node 8443/tcp webhook",
+                        "UserId": "955541681531",
+                        "GroupId": "sg-06758d0d57292e507"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            },
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 10250,
+                "ToPort": 10250,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Cluster API to node kubelets",
+                        "UserId": "955541681531",
+                        "GroupId": "sg-06758d0d57292e507"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            },
+            {
+                "IpProtocol": "udp",
+                "FromPort": 53,
+                "ToPort": 53,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Node to node CoreDNS UDP",
+                        "UserId": "955541681531",
+                        "GroupId": "sg-0b0bb8178300b34de"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            },
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 53,
+                "ToPort": 53,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Node to node CoreDNS",
+                        "UserId": "955541681531",
+                        "GroupId": "sg-0b0bb8178300b34de"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            },
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 443,
+                "ToPort": 443,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Cluster API to node groups",
+                        "UserId": "955541681531",
+                        "GroupId": "sg-06758d0d57292e507"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            },
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 4443,
+                "ToPort": 4443,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Cluster API to node 4443/tcp webhook",
+                        "UserId": "955541681531",
+                        "GroupId": "sg-06758d0d57292e507"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            }
+        ],
+        "Egress": [
+            {
+                "IpProtocol": "-1",
+                "UserIdGroupPairs": [],
+                "IpRanges": [
+                    {
+                        "Description": "Allow all egress",
+                        "CidrIp": "0.0.0.0/0"
+                    }
+                ],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            }
+        ]
+    }
+]
