@@ -82,17 +82,12 @@ jobs:
           kind load docker-image voting-vote:ci --name capstone-ci
           kind load docker-image voting-worker:ci --name capstone-ci
 
-      - name: Deploy application with Helm
+                - name: Deploy application with Helm
         run: |
           helm upgrade --install voting-app ./voting-app \
             --set result.image=voting-result:ci \
             --set vote.image=voting-vote:ci \
-            --set worker.image=voting-worker:ci \
-            --set result.imagePullPolicy=IfNotPresent \
-            --set vote.imagePullPolicy=IfNotPresent \
-            --set worker.imagePullPolicy=IfNotPresent \
-            --wait \
-            --timeout 180s
+            --set worker.image=voting-worker:ci
 
       - name: Verify Kubernetes deployment
         run: |
