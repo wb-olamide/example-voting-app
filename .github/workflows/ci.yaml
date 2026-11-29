@@ -82,7 +82,7 @@ jobs:
           kind load docker-image voting-vote:ci --name capstone-ci
           kind load docker-image voting-worker:ci --name capstone-ci
 
-                - name: Deploy application with Helm
+      - name: Deploy application with Helm
         run: |
           helm upgrade --install voting-app ./voting-app \
             --set result.image=voting-result:ci \
